@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishnu V Bharadwaj | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:linear-gradient(135deg,#020617,#0f172a,#020617);
+  color:white;
+}
+
+/* NAVBAR */
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 10%;
+  background:rgba(2,6,23,0.9);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav h3{
+  color:#38bdf8;
+  font-size:22px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:25px;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  width:0%;
+  height:2px;
+  background:#38bdf8;
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* HERO */
+
+.hero{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  padding:0 10%;
+}
+
+.hero h1{
+  font-size:56px;
+}
+
+.hero span{
+  color:#38bdf8;
+}
+
+.hero h3{
+  margin-top:10px;
+  color:#cbd5f5;
+  font-weight:400;
+}
+
+.hero p{
+  margin:25px 0;
+  max-width:520px;
+  line-height:1.7;
+  color:#cbd5f5;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 32px;
+  background:#38bdf8;
+  color:black;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#0ea5e9;
+  transform:translateY(-3px);
+}
+
+/* SECTIONS */
+
+section{
+  padding:100px 10%;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:60px;
+}
+
+h2::after{
+  content:'';
+  width:80px;
+  height:4px;
+  background:#38bdf8;
+  display:block;
+  margin:10px auto;
+  border-radius:5px;
+}
+
+/* ABOUT */
+
+.about p{
+  max-width:750px;
+  margin:auto;
+  text-align:center;
+  font-size:17px;
+  line-height:1.8;
+  color:#cbd5f5;
+}
+
+/* SKILLS */
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:25px;
+}
+
+.skill{
+  background:rgba(30,41,59,0.7);
+  padding:25px;
+  text-align:center;
+  border-radius:15px;
+  transition:0.3s;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.skill:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 30px rgba(56,189,248,0.4);
+}
+
+/* PROJECTS */
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.project{
+  background:rgba(30,41,59,0.75);
+  padding:25px;
+  border-radius:18px;
+  transition:0.3s;
+  box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.project:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 35px rgba(56,189,248,0.4);
+}
+
+.project p{
+  color:#cbd5f5;
+}
+
+/* CONTACT */
+
+.contact-card{
+  max-width:520px;
+  margin:auto;
+  background:rgba(30,41,59,0.7);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(56,189,248,0.25);
+}
+
+.contact-card h3{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.contact-card p{
+  text-align:center;
+  color:#cbd5f5;
+  margin-bottom:25px;
+}
+
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group input,
+.input-group textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  background:#020617;
+  color:white;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+  box-shadow:0 0 10px #38bdf8;
+}
+
+.send-btn{
+  width:100%;
+  padding:14px;
+  background:#38bdf8;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.send-btn:hover{
+  background:#0ea5e9;
+  transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+  background:#020617;
+  text-align:center;
+  padding:25px;
+  color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero show" id="home">
+  <div>
+    <h1>Hi, I'm <span>Vishnu V Bharadwaj</span></h1>
+    <h3>Aspiring Software Engineer</h3>
+    <p>
+      Passionate about building software solutions and learning new technologies.
+      Skilled in Python, SQL, front end development and Graphic Design.
+    </p>
+    <a class="btn" href="#projects">View Projects</a>
+    <br><br>
+    <p style="color:#94a3b8;">Building software • Learning daily • Open to opportunities</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p>
+    I am an aspiring software engineer with strong interest in programming,
+    databases and problem-solving. I enjoy building practical projects that
+    combine software and hardware.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">Python</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Graphic Design</div>
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Git & GitHub</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project">
+      <h3>RFID Based Door Lock System</h3>
+      <p>Smart door lock system using authorized RFID cards.</p>
+      <p><b>Tech:</b> Arduino, RFID Module, Embedded C</p>
+    </div>
+
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Personal responsive portfolio website.</p>
+      <p><b>Tech:</b> HTML, CSS</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <div class="contact-card">
+    <h3>Let's Work Together 🚀</h3>
+    <p>Send me a message and I'll reply soon.</p>
+
+    <!-- Replace abcdwxyz with your Formspree ID -->
+    <form action="https://formspree.io/f/mykdyyra" method="POST">
+
+      <input type="hidden" name="_subject" value="New Portfolio Message">
+
+      <div class="input-group">
+        <input type="text" name="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="input-group">
+        <input type="email" name="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="input-group">
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      </div>
+
+      <button class="send-btn" type="submit">Send Message</button>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Vishnu V Bharadwaj. All rights reserved.</p>
+</footer>
+
+<!-- ANIMATION SCRIPT -->
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
